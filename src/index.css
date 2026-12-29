@@ -1,0 +1,127 @@
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/misc/Farsi-Digits/Vazirmatn-FD-font-face.css');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Vazirmatn FD', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Vazirmatn FD', 'Vazirmatn', monospace;
+}
+
+:root {
+  font-family: 'Vazirmatn FD', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'ss01' 1;
+}
+
+*, ::before, ::after {
+  font-family: 'Vazirmatn FD', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+}
+
+html, body, button, input, select, textarea, table, p, h1, h2, h3, h4, h5, h6, span, div, a, label {
+  font-family: 'Vazirmatn FD', 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+  font-feature-settings: 'ss01' 1;
+}
+
+/* Ensure digits and mono elements use Vazirmatn font with Persian digits */
+.font-mono,
+code,
+pre,
+kbd,
+samp {
+  font-family: 'Vazirmatn FD', 'Vazirmatn', monospace !important;
+  font-feature-settings: 'ss01' 1;
+}
+
+.font-vazirmatn-fd,
+.font-vazir-fd,
+.font-fd {
+  font-family: 'Vazirmatn FD', 'Vazirmatn', system-ui, sans-serif !important;
+  font-feature-settings: 'ss01' 1;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Isolated universal print / Save-as-PDF container */
+#universal-print-root {
+  display: none;
+}
+
+@media print {
+  body.universal-print-active > #root {
+    display: none !important;
+  }
+
+  body.universal-print-active > #universal-print-root {
+    display: block !important;
+    direction: rtl;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 12px 16px;
+    font-family: 'Vazirmatn FD', 'Vazirmatn', system-ui, sans-serif !important;
+  }
+
+  #universal-print-root .universal-print-header {
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  #universal-print-root .universal-print-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  #universal-print-root .universal-print-meta {
+    font-size: 11px;
+    color: #475569;
+  }
+
+  #universal-print-root table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 10.5px !important;
+    table-layout: auto !important;
+  }
+
+  #universal-print-root thead {
+    display: table-header-group;
+  }
+
+  #universal-print-root tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  #universal-print-root th,
+  #universal-print-root td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 5px 6px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  #universal-print-root th {
+    background: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #universal-print-root * {
+    box-shadow: none !important;
+  }
+}
+
